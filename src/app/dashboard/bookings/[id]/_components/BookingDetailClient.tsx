@@ -12,6 +12,7 @@ import { useBookingQuery } from "@/lib/hooks/useBookingQuery";
 import { useCancelBookingMutation } from "@/lib/hooks/useCancelBookingMutation";
 import { useRescheduleBookingMutation } from "@/lib/hooks/useRescheduleBookingMutation";
 import { useReportByBookingQuery } from "@/lib/hooks/useReportByBookingQuery";
+import { usePayForBooking } from "@/lib/hooks/usePayForBooking";
 import { formatINR } from "@/lib/utils/currency";
 import { SERVICE_LABELS } from "@/lib/booking/service";
 import type { BookingStatus } from "@/types/booking.types";
@@ -48,6 +49,7 @@ export function BookingDetailClient({ id }: BookingDetailClientProps) {
   const { data: booking, isLoading, isError } = useBookingQuery(id);
   const cancelBooking = useCancelBookingMutation(id);
   const rescheduleBooking = useRescheduleBookingMutation(id);
+  const { pay, isProcessing: isPaying } = usePayForBooking(id);
   const canHaveReport = booking?.status === "review" || booking?.status === "completed";
   const { data: report, isLoading: isReportLoading } = useReportByBookingQuery(id, canHaveReport);
 
@@ -129,7 +131,7 @@ export function BookingDetailClient({ id }: BookingDetailClientProps) {
         </div>
       )}
 
-      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
           <h3 className="mb-3.5 text-[15px] font-semibold text-foreground">Vehicle Details</h3>
           <dl className="space-y-2.5 text-[13.5px]">
@@ -138,28 +140,6 @@ export function BookingDetailClient({ id }: BookingDetailClientProps) {
             <Row label="Fuel Type" value={booking.vehicle.fuelType} />
             <Row label="Transmission" value={booking.vehicle.transmissionType} />
             <Row label="Registration" value={booking.vehicle.registrationNumber ?? "—"} />
-          </dl>
-        </div>
-
-        <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
-          <h3 className="mb-3.5 text-[15px] font-semibold text-foreground">Location Details</h3>
-          <div
-            className="relative mb-3 h-24 overflow-hidden rounded-xl border border-border"
-            style={{ background: "linear-gradient(135deg,#e8edf2,#dfe6ee)" }}
-          >
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px)",
-                backgroundSize: "22px 22px",
-              }}
-            />
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full text-2xl">📍</div>
-          </div>
-          <dl className="space-y-2.5 text-[13.5px]">
-            <Row label="Address" value={booking.address} />
-            <Row label="City" value={booking.cityId.name} />
           </dl>
         </div>
 
@@ -220,6 +200,21 @@ export function BookingDetailClient({ id }: BookingDetailClientProps) {
           <Row label="Total Amount" value={formatINR(booking.amount)} />
           <Row label="Payment Status" value={booking.paymentStatus} />
         </dl>
+        {booking.paymentStatus === "pending" && booking.status !== "cancelled" && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/30 bg-warning-bg px-4 py-3.5">
+            <p className="text-[13px] font-medium text-foreground">
+              This booking isn&apos;t confirmed yet — complete payment to lock in your slot.
+            </p>
+            <Button
+              size="sm"
+              className="rounded-[9px]"
+              disabled={isPaying}
+              onClick={() => void pay()}
+            >
+              {isPaying ? "Processing…" : `Pay Now — ${formatINR(booking.amount)}`}
+            </Button>
+          </div>
+        )}
       </div>
 
       {canHaveReport && (

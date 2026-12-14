@@ -64,7 +64,7 @@ export function RescheduleDialog({ open, onOpenChange, cityId, isSaving, onConfi
         <DialogHeader>
           <DialogTitle>Reschedule inspection</DialogTitle>
         </DialogHeader>
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <div>
             <label className="mb-2 block text-[13px] font-semibold text-foreground">New date</label>
             <DateScroller

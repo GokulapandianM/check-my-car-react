@@ -83,7 +83,7 @@ export function DateScroller({
         ref={scrollRef}
         role="group"
         aria-label="Select Date"
-        className="flex flex-1 gap-2.5 overflow-x-auto pb-2"
+        className="flex min-w-0 flex-1 gap-2.5 overflow-x-auto pb-2"
       >
         {cards.map((card) => {
           const blocked = blockedDates.includes(card.key);
