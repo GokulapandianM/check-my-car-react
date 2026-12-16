@@ -28,7 +28,6 @@ import { RedCTABanner } from "@/components/services/RedCTABanner";
 import { MobileStickyCTA } from "@/components/services/MobileStickyCTA";
 import { CarInspectionIllustration } from "./_components/CarInspectionIllustration";
 import { PDIReportMockup } from "./_components/PDIReportMockup";
-import { PDITestimonials } from "./_components/PDITestimonials";
 import { PDIComparisonSection } from "./_components/PDIComparisonSection";
 
 const TITLE = "New Car PDI Service India | Pre-Delivery Inspection | Check My Car";
@@ -358,8 +357,6 @@ export default function NewCarPDIPage() {
         title="One simple price"
         plans={PRICING_PLANS}
       />
-
-      <PDITestimonials />
 
       <PDIComparisonSection />
 

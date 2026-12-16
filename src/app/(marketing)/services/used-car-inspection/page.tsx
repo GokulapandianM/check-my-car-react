@@ -9,7 +9,6 @@ import {
   FileText,
   Layers,
   MapPin,
-  ShieldCheck,
   Wrench,
   Zap,
 } from "lucide-react";
@@ -18,14 +17,12 @@ import { FeatureGrid } from "@/components/services/FeatureGrid";
 import { ReportPreviewSplit } from "@/components/services/ReportPreviewSplit";
 import { ProcessTimeline } from "@/components/services/ProcessTimeline";
 import { PricingComparison } from "@/components/services/PricingComparison";
-import { InspectorTrustSection } from "@/components/services/InspectorTrustSection";
 import { ServiceFAQ } from "@/components/services/ServiceFAQ";
 import { RedCTABanner } from "@/components/services/RedCTABanner";
 import { MobileStickyCTA } from "@/components/services/MobileStickyCTA";
 import { LiveChecklistMockup } from "./_components/LiveChecklistMockup";
 import { UsedCarReportMockup } from "./_components/UsedCarReportMockup";
 import { ComparisonSection } from "./_components/ComparisonSection";
-import { UsedCarTestimonials } from "./_components/UsedCarTestimonials";
 
 const TITLE = "Used Car Inspection Service India | 200-Point Check | Check My Car";
 const DESCRIPTION =
@@ -124,45 +121,6 @@ const PRICING_PLANS = [
     ctaText: "Book Now",
     ctaHref: "/book?service=used_car",
   },
-];
-
-const INSPECTORS = [
-  {
-    name: "Arjun Nair",
-    exp: "8 yrs exp",
-    cert: "ASE Certified",
-    rating: "4.9",
-    jobs: "1,240",
-    initial: "A",
-    bg: "#f97316",
-    href: "/inspectors/arjun-nair",
-  },
-  {
-    name: "Vikram Reddy",
-    exp: "6 yrs exp",
-    cert: "Bosch Certified",
-    rating: "4.8",
-    jobs: "980",
-    initial: "V",
-    bg: "#8b5cf6",
-    href: "/inspectors/vikram-reddy",
-  },
-  {
-    name: "Karthik Iyer",
-    exp: "10 yrs exp",
-    cert: "OEM Trained",
-    rating: "5.0",
-    jobs: "1,560",
-    initial: "K",
-    bg: "#06b6d4",
-    href: "/inspectors/karthik-iyer",
-  },
-];
-
-const TRUST_BADGES = [
-  { name: "Government Certified", Icon: ShieldCheck },
-  { name: "Insurance Backed", Icon: ShieldCheck },
-  { name: "Background Verified", Icon: ShieldCheck },
 ];
 
 const REPORT_FEATURES = [
@@ -307,16 +265,7 @@ export default function UsedCarInspectionPage() {
         plans={PRICING_PLANS}
       />
 
-      <InspectorTrustSection
-        label="Our Team"
-        title="Inspected by Certified Automotive Experts"
-        inspectors={INSPECTORS}
-        trustBadges={TRUST_BADGES}
-      />
-
       <ComparisonSection />
-
-      <UsedCarTestimonials />
 
       <ServiceFAQ
         title="Frequently Asked Questions"

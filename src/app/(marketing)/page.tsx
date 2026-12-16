@@ -52,8 +52,6 @@ export default function HomePage() {
       {/* SampleReportSection hidden for now — remove this comment and
           the import above to bring it back. */}
       <WhyChooseUsSection />
-      {/* TestimonialsSection hidden for now — remove this comment and
-          the import above to bring it back. */}
       <CityCoverageSection />
       <PricingSection />
       <FAQSection />
