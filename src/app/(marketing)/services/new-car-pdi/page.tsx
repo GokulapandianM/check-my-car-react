@@ -75,11 +75,6 @@ const jsonLd = {
     priceCurrency: "INR",
     price: "2500",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "2400",
-  },
 };
 
 const FAQS = [

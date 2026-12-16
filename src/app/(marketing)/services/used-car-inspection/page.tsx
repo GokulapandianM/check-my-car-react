@@ -70,11 +70,6 @@ const jsonLd = {
     lowPrice: "799",
     highPrice: "1299",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "2400",
-  },
 };
 
 const FAQS = [

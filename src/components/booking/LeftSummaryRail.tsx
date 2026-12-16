@@ -12,7 +12,6 @@ const STEP_LABELS = STEP_ROUTES.map((step) => step.label);
 
 const TRUST_LINES = [
   "🛡️ Secure payment via Razorpay",
-  "⭐ 4.9 rating from 2,400+ users",
   "↩️ Free cancellation up to 24hrs",
 ];
 
