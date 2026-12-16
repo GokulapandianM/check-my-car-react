@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/seo/site";
 import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { cn } from "@/lib/utils/cn";
@@ -27,8 +28,21 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Check My Car",
-  description: "Car inspection and PDI booking platform.",
+  // Makes every relative canonical / Open Graph URL absolute.
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Check My Car — Car Inspection in Chennai",
+    template: "%s",
+  },
+  description:
+    "Doorstep used car inspection and new car PDI in Chennai. Photo evidence and an instant PDF report.",
+  applicationName: "Check My Car",
+  openGraph: {
+    type: "website",
+    siteName: "Check My Car",
+    locale: "en_IN",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

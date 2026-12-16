@@ -72,8 +72,8 @@ export function HeroSection() {
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <h1 className="mx-auto max-w-[14ch] text-balance font-heading text-[clamp(34px,6vw,60px)] font-bold leading-[1.1]">
-            India&apos;s Most <span className="text-primary">Trusted</span>{" "}
-            Car Inspection Platform
+            Doorstep <span className="text-primary">Car Inspection</span>{" "}
+            in Chennai
           </h1>
 
           <p className="mx-auto mt-[22px] max-w-[52ch] text-[clamp(16px,2.2vw,19px)] leading-relaxed text-gray-300">

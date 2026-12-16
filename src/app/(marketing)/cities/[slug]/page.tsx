@@ -1,4 +1,10 @@
 import { slugToTitle } from "@/lib/utils/slug";
+import type { Metadata } from "next";
+import { NOINDEX } from "@/lib/seo/site";
+
+// Placeholder ("coming soon") page — kept out of search results until it
+// has real content (then remove this and add it to INDEXABLE_PAGES).
+export const metadata: Metadata = { robots: NOINDEX };
 
 export default function CityDetailPage({
   params,

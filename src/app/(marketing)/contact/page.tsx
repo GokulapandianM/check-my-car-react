@@ -4,13 +4,26 @@ import { Container } from "@/components/shared/Container";
 import { Reveal } from "@/components/shared/Reveal";
 import { RedCTABanner } from "@/components/services/RedCTABanner";
 
-const TITLE = "Contact Us | Check My Car";
+const TITLE = "Contact Check My Car — Book a Car Inspection in Chennai";
 const DESCRIPTION =
   "Get in touch with Check My Car — call us to book an inspection or ask a question about a booking in Chennai.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/contact",
+    type: "website",
+    siteName: "Check My Car",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 const PHONE_DISPLAY = "+91 97901 63505";

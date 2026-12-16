@@ -9,21 +9,23 @@ import { PricingSection } from "@/components/marketing/PricingSection";
 import { FAQSection } from "@/components/marketing/FAQSection";
 import { CTABannerSection } from "@/components/marketing/CTABannerSection";
 
-const TITLE = "Check My Car — India's Most Trusted Vehicle Inspection Platform";
+const TITLE = "Car Inspection in Chennai — Used Car & New Car PDI | Check My Car";
 const DESCRIPTION =
-  "Book a certified 200-point car inspection in minutes. Get a detailed PDF health report before you buy or sell any vehicle in India.";
+  "Book a doorstep car inspection in Chennai: used car inspection from ₹2,000 and new car PDI from ₹2,500. 200-point check, photo evidence and an instant PDF report.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
+    url: "/",
     type: "website",
     siteName: "Check My Car",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -31,11 +33,20 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "AutomotiveBusiness",
   name: "Check My Car",
+  url: "https://www.checkmycar.co.in",
+  image: "https://www.checkmycar.co.in/opengraph-image",
   description: DESCRIPTION,
+  telephone: "+91-97901-63505",
   priceRange: "₹2,000–₹3,000",
-  areaServed: "Chennai, India",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Chennai",
+    addressRegion: "Tamil Nadu",
+    addressCountry: "IN",
+  },
+  areaServed: { "@type": "City", name: "Chennai" },
 };
 
 export default function HomePage() {

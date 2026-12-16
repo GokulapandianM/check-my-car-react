@@ -30,29 +30,23 @@ import { CarInspectionIllustration } from "./_components/CarInspectionIllustrati
 import { PDIReportMockup } from "./_components/PDIReportMockup";
 import { PDIComparisonSection } from "./_components/PDIComparisonSection";
 
-const TITLE = "New Car PDI Service India | Pre-Delivery Inspection | Check My Car";
+const TITLE = "New Car PDI in Chennai — Pre-Delivery Inspection from ₹2,500 | Check My Car";
 const DESCRIPTION =
-  "Professional new car pre-delivery inspection (PDI) service in India. Catch defects before taking delivery from dealer. Book PDI from ₹2,500. Report in 1 hour.";
+  "Independent new car pre-delivery inspection (PDI) at the showroom in Chennai. Catch defects before you take delivery. 5 seater ₹2,500, 7 seater ₹3,000, report within the hour.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: [
-    "new car PDI",
-    "pre-delivery inspection",
-    "new car inspection India",
-    "dealer inspection",
-    "PDI service near me",
-    "third party PDI",
-  ],
+  alternates: { canonical: "/services/new-car-pdi" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
+    url: "/services/new-car-pdi",
     type: "website",
     siteName: "Check My Car",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -68,7 +62,8 @@ const jsonLd = {
     "@type": "Organization",
     name: "Check My Car",
   },
-  areaServed: "Chennai, India",
+  areaServed: { "@type": "City", name: "Chennai" },
+  url: "https://www.checkmycar.co.in/services/new-car-pdi",
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "INR",
@@ -287,7 +282,7 @@ export default function NewCarPDIPage() {
           { label: "New Car PDI" },
         ]}
         badge="NEW CAR PDI"
-        title="New Car PDI — Make Sure Your Showroom Car is Actually Perfect"
+        title="New Car PDI in Chennai — Make Sure Your Showroom Car is Actually Perfect"
         subtitle="Dealers rush deliveries. Small defects slip through. Our PDI catches them before you drive off the lot."
         inlineNotice={
           <div className="inline-flex items-center gap-2.5 rounded-[10px] bg-[#fef3c7] px-4 py-2.5 text-sm font-semibold text-[#92400e]">

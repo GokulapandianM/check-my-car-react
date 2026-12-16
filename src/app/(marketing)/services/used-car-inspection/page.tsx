@@ -24,27 +24,23 @@ import { LiveChecklistMockup } from "./_components/LiveChecklistMockup";
 import { UsedCarReportMockup } from "./_components/UsedCarReportMockup";
 import { ComparisonSection } from "./_components/ComparisonSection";
 
-const TITLE = "Used Car Inspection Service India | 200-Point Check | Check My Car";
+const TITLE = "Used Car Inspection in Chennai — from ₹2,000 | Check My Car";
 const DESCRIPTION =
-  "Professional pre-purchase used car inspection service in India. 200-point checklist, certified inspectors, instant PDF report. Book from ₹2,000.";
+  "Doorstep pre-purchase used car inspection in Chennai. 200-point check, photo evidence for every issue and an instant PDF report. 5 seater ₹2,000, 7 seater ₹2,500.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: [
-    "used car inspection",
-    "pre-purchase inspection India",
-    "car check service",
-    "vehicle inspection near me",
-  ],
+  alternates: { canonical: "/services/used-car-inspection" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
+    url: "/services/used-car-inspection",
     type: "website",
     siteName: "Check My Car",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -60,7 +56,8 @@ const jsonLd = {
     "@type": "Organization",
     name: "Check My Car",
   },
-  areaServed: "Chennai, India",
+  areaServed: { "@type": "City", name: "Chennai" },
+  url: "https://www.checkmycar.co.in/services/used-car-inspection",
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "INR",
@@ -221,7 +218,7 @@ export default function UsedCarInspectionPage() {
         badge="USED CAR INSPECTION"
         title={
           <>
-            Used Car Inspection — Know Every{" "}
+            Used Car Inspection in Chennai — Know Every{" "}
             <span className="text-primary">Flaw</span> Before You Pay
           </>
         }

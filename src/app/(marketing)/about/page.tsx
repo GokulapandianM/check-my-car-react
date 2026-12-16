@@ -14,13 +14,26 @@ import { Container } from "@/components/shared/Container";
 import { Reveal } from "@/components/shared/Reveal";
 import { RedCTABanner } from "@/components/services/RedCTABanner";
 
-const TITLE = "About Us | Check My Car";
+const TITLE = "About Check My Car — Independent Car Inspection in Chennai";
 const DESCRIPTION =
   "Check My Car is an independent vehicle inspection service for buyers in Chennai — certified inspectors, no sales bias, a detailed report before you decide.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/about",
+    type: "website",
+    siteName: "Check My Car",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 interface ValueProp {

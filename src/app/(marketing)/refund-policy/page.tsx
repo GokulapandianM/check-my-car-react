@@ -10,6 +10,19 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: "/refund-policy" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/refund-policy",
+    type: "website",
+    siteName: "Check My Car",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RefundPolicyPage() {

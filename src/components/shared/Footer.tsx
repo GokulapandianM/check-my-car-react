@@ -46,8 +46,8 @@ export function Footer() {
               <span className="text-primary">.</span>
             </div>
             <p className="max-w-[26ch] text-[14.5px] leading-[1.6]">
-              Know Before You Buy. India&apos;s most trusted car inspection
-              platform.
+              Know Before You Buy. Doorstep used car inspection and new car
+              PDI in Chennai.
             </p>
           </div>
           {FOOTER_COLUMNS.map((col) => (
