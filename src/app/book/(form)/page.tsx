@@ -7,27 +7,18 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { locationSchema, type LocationFormValues } from "@/lib/validations/booking";
 import { useBookingStore } from "@/lib/store/bookingStore";
 import { useCitiesQuery } from "@/lib/hooks/useCitiesQuery";
-import { citiesApi } from "@/lib/api/cities.api";
 import { useRegisterFormActions } from "@/components/booking/FormActionsContext";
 import { StepContainer } from "@/components/booking/StepContainer";
 import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils/cn";
 import { STEP_ROUTES } from "@/lib/booking/steps";
 import type { City } from "@/types/city.types";
 
-type ServiceabilityState =
-  | { status: "idle" }
-  | { status: "checking" }
-  | { status: "serviceable" }
-  | { status: "not-serviceable" };
-
 export default function LocationStepPage() {
   const router = useRouter();
-  const { city, cityId, address, pincode, updateField } = useBookingStore();
+  const { city, cityId, address, updateField } = useBookingStore();
   const [isLoading, setIsLoading] = useState(false);
-  const [serviceability, setServiceability] = useState<ServiceabilityState>({ status: "idle" });
 
   const { data: cities, isLoading: citiesLoading, isError: citiesError } = useCitiesQuery();
 
@@ -40,7 +31,7 @@ export default function LocationStepPage() {
   } = useForm<LocationFormValues>({
     resolver: zodResolver(locationSchema),
     mode: "onChange",
-    defaultValues: { city, address, pincode },
+    defaultValues: { city, address },
   });
 
   const values = watch();
@@ -69,26 +60,6 @@ export default function LocationStepPage() {
   const handleCitySelect = (option: City) => {
     if (!option.isActive || option.isComingSoon) return;
     selectCity(option);
-    // Manually picking a city is itself proof of serviceability intent —
-    // clear any stale pincode-driven result so the two don't conflict.
-    setServiceability({ status: "idle" });
-  };
-
-  const handlePincodeBlur = async (value: string) => {
-    if (!/^\d{6}$/.test(value)) return;
-    setServiceability({ status: "checking" });
-    try {
-      const result = await citiesApi.checkServiceability(value);
-      if (result.isServiceable && result.city) {
-        const matchedCity = cities?.find((c) => c._id === result.city!.id);
-        if (matchedCity) selectCity(matchedCity);
-        setServiceability({ status: "serviceable" });
-      } else {
-        setServiceability({ status: "not-serviceable" });
-      }
-    } catch {
-      setServiceability({ status: "idle" });
-    }
   };
 
   return (
@@ -165,43 +136,6 @@ export default function LocationStepPage() {
         )}
       </div>
 
-      <div className="mb-6">
-        <label className="mb-2 block text-[13.5px] font-semibold text-foreground" htmlFor="pincode">
-          Pincode
-        </label>
-        <Input
-          id="pincode"
-          maxLength={6}
-          inputMode="numeric"
-          placeholder="600001"
-          className="h-12 max-w-[220px] rounded-[10px] border-[1.5px] px-[15px] text-[15px] focus-visible:border-primary focus-visible:ring-primary/20"
-          {...register("pincode", {
-            onChange: (e) => updateField("pincode", e.target.value),
-            onBlur: (e) => handlePincodeBlur(e.target.value),
-          })}
-        />
-        {errors.pincode && (
-          <p className="mt-1.5 text-[12.5px] font-medium text-destructive">
-            {errors.pincode.message}
-          </p>
-        )}
-      </div>
-
-      {serviceability.status === "checking" && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-white px-4 py-3.5 text-sm font-medium text-muted-foreground">
-          Checking serviceability…
-        </div>
-      )}
-      {serviceability.status === "serviceable" && (
-        <div className="flex animate-popIn items-center gap-2.5 rounded-xl border border-success/25 bg-success-bg px-4 py-3.5 text-sm font-semibold text-success">
-          ✓ Great! We service this location. Inspector available.
-        </div>
-      )}
-      {serviceability.status === "not-serviceable" && (
-        <div className="flex animate-popIn items-center gap-2.5 rounded-xl border border-destructive/25 bg-destructive/10 px-4 py-3.5 text-sm font-semibold text-destructive">
-          We don&apos;t service this pincode yet. Try selecting a city above instead.
-        </div>
-      )}
     </StepContainer>
   );
 }

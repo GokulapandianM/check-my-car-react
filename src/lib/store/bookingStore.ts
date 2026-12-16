@@ -21,7 +21,6 @@ interface BookingData {
   city: string; // display name — real backend calls (slots, bookings) need cityId below
   cityId: string;
   address: string;
-  pincode: string;
   landmark: string;
 
   // Step 2: Car Details
@@ -83,7 +82,6 @@ const initialData: BookingData = {
   city: "",
   cityId: "",
   address: "",
-  pincode: "",
   landmark: "",
 
   brand: "",

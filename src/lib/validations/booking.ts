@@ -5,7 +5,6 @@ const currentYear = new Date().getFullYear();
 export const locationSchema = z.object({
   city: z.string().min(1, "Please select a city"),
   address: z.string().min(10, "Please enter your full address (at least 10 characters)"),
-  pincode: z.string().regex(/^\d{6}$/, "Pincode must be exactly 6 digits"),
 });
 export type LocationFormValues = z.infer<typeof locationSchema>;
 
