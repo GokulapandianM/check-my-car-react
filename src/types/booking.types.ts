@@ -14,17 +14,15 @@ export type BookingStatus =
 
 export type PaymentStatus = "pending" | "paid" | "refunded" | "failed";
 
-export type PackageTier = "standard" | "comprehensive";
-
 // POST /bookings — flat, no nested vehicle/location/schedule/addOns.
 // `vehicleId` must reference an already-saved Vehicle (POST /vehicles
 // first). There is no inline-vehicle-details or guest-checkout path.
-// packageTier is required by the backend when serviceType is "used_car"
-// (its only price points are per-tier) and ignored otherwise.
+// seatingCapacity is required by the backend for used_car and pdi (both
+// are priced by car size) and ignored otherwise.
 export interface CreateBookingRequest {
   vehicleId: string;
   serviceType: ServiceType;
-  packageTier?: PackageTier;
+  seatingCapacity?: 5 | 7;
   cityId: string;
   date: string; // YYYY-MM-DD
   timeSlot: string; // "08:00"

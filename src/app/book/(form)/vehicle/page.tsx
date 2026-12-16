@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { vehicleSchema, type VehicleFormValues } from "@/lib/validations/booking";
-import { useBookingStore } from "@/lib/store/bookingStore";
+import { useBookingStore, type SeatingCapacity } from "@/lib/store/bookingStore";
+import { SEATING_OPTIONS, isPricedBySeats, priceFor, seaterLabel } from "@/lib/booking/pricing";
+import { SERVICE_LABELS } from "@/lib/booking/service";
+import { formatINR } from "@/lib/utils/currency";
 import { useBrandsQuery } from "@/lib/hooks/useBrandsQuery";
 import { useModelsQuery } from "@/lib/hooks/useModelsQuery";
 import { useRegisterFormActions } from "@/components/booking/FormActionsContext";
@@ -68,8 +71,11 @@ export default function VehicleStepPage() {
     transmission,
     registrationNumber,
     kmDriven,
+    seatingCapacity,
+    serviceType,
     updateField,
   } = useBookingStore();
+  const needsSeats = isPricedBySeats(serviceType);
   const [isLoading, setIsLoading] = useState(false);
 
   const { data: brands, isLoading: brandsLoading, isError: brandsError } = useBrandsQuery();
@@ -99,6 +105,7 @@ export default function VehicleStepPage() {
   const vehicleSpecs = [
     values.fuelType ? capitalize(values.fuelType) : "",
     values.transmission ? capitalize(values.transmission) : "",
+    seatingCapacity ? seaterLabel(seatingCapacity) : "",
     kmDriven ? formatKm(kmDriven) : "",
   ]
     .filter(Boolean)
@@ -115,7 +122,11 @@ export default function VehicleStepPage() {
     onContinue: onSubmit,
     onBack: () => router.push(STEP_ROUTES[0].path),
     isLoading,
-    canContinue: vehicleSchema.safeParse(values).success && Boolean(brandId) && Boolean(modelId),
+    canContinue:
+      vehicleSchema.safeParse(values).success &&
+      Boolean(brandId) &&
+      Boolean(modelId) &&
+      (!needsSeats || seatingCapacity !== null),
     ctaLabel: "Continue →",
   });
 
@@ -354,6 +365,37 @@ export default function VehicleStepPage() {
           </p>
         )}
       </div>
+
+      {needsSeats && (
+        <div className="mb-6">
+          <label className="mb-1 block text-[13.5px] font-semibold text-foreground">Car Size</label>
+          <p className="mb-2.5 text-[12.5px] text-muted-foreground">
+            {SERVICE_LABELS[serviceType]} is priced by the number of seats.
+          </p>
+          <div role="group" aria-label="Car size" className="grid max-w-[420px] grid-cols-2 gap-3">
+            {SEATING_OPTIONS.map((seats: SeatingCapacity) => {
+              const active = seatingCapacity === seats;
+              return (
+                <button
+                  key={seats}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => updateField("seatingCapacity", seats)}
+                  className={cn(
+                    "flex flex-col items-start gap-0.5 rounded-xl border-[1.5px] px-4 py-3 text-left transition-all",
+                    active ? "border-primary bg-primary/10" : "border-border bg-white hover:border-primary/40"
+                  )}
+                >
+                  <span className="text-[15px] font-semibold text-foreground">{seaterLabel(seats)}</span>
+                  <span className="text-[13px] font-semibold text-primary">
+                    {formatINR(priceFor(serviceType, seats) ?? 0)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <div className="mb-7">
         <label className="mb-2.5 block text-[13.5px] font-semibold text-foreground">

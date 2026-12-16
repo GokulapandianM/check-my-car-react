@@ -70,9 +70,10 @@ const jsonLd = {
   },
   areaServed: "Chennai, India",
   offers: {
-    "@type": "Offer",
+    "@type": "AggregateOffer",
     priceCurrency: "INR",
-    price: "2500",
+    lowPrice: "2500",
+    highPrice: "3000",
   },
 };
 
@@ -119,20 +120,30 @@ const TIMELINE_STEPS = [
   { Icon: CheckCircle2, title: "Take Delivery", desc: "Only after issues resolved" },
 ];
 
+const PDI_FEATURES = [
+  "40+ point pre-delivery check",
+  "Paint-film scratch inspection",
+  "Full electricals & feature test",
+  "Accessories vs invoice audit",
+  "WhatsApp report within the hour",
+];
+
 const PRICING_PLANS = [
   {
-    name: "Comprehensive PDI",
-    tagline: "The complete pre-delivery inspection",
+    name: "5 Seater Car",
+    tagline: "Hatchbacks, sedans and compact SUVs",
     price: "₹2,500",
     per: "/ inspection",
-    recommended: true,
-    features: [
-      "40+ point pre-delivery check",
-      "Paint-film scratch inspection",
-      "Full electricals & feature test",
-      "Accessories vs invoice audit",
-      "WhatsApp report within the hour",
-    ],
+    features: PDI_FEATURES,
+    ctaText: "Book PDI Inspection →",
+    ctaHref: "/book?service=pdi",
+  },
+  {
+    name: "7 Seater Car",
+    tagline: "MUVs and full-size SUVs",
+    price: "₹3,000",
+    per: "/ inspection",
+    features: PDI_FEATURES,
     ctaText: "Book PDI Inspection →",
     ctaHref: "/book?service=pdi",
   },
@@ -283,7 +294,7 @@ export default function NewCarPDIPage() {
             ⚠️ 1 in 3 new cars has a defect at delivery
           </div>
         }
-        primaryCta={{ label: "Book PDI Inspection ₹2,500 →", href: "/book?service=pdi" }}
+        primaryCta={{ label: "Book PDI from ₹2,500 →", href: "/book?service=pdi" }}
         secondaryCta={{ label: "What is PDI? ↓", href: "#what" }}
         mockup={<CarInspectionIllustration />}
       />
@@ -354,7 +365,7 @@ export default function NewCarPDIPage() {
 
       <PricingComparison
         label="Pricing"
-        title="One simple price"
+        title="Simple pricing by car size"
         plans={PRICING_PLANS}
       />
 
@@ -385,7 +396,7 @@ export default function NewCarPDIPage() {
       />
 
       <MobileStickyCTA
-        ctaText="Book PDI Inspection ₹2,500 →"
+        ctaText="Book PDI from ₹2,500 →"
         ctaHref="/book?service=pdi"
       />
     </div>

@@ -12,6 +12,7 @@ import { useCreateBookingMutation } from "@/lib/hooks/useCreateBookingMutation";
 import { useRegisterFormActions } from "@/components/booking/FormActionsContext";
 import { StepContainer } from "@/components/booking/StepContainer";
 import { formatINR } from "@/lib/utils/currency";
+import { isPricedBySeats, seaterLabel } from "@/lib/booking/pricing";
 import { SERVICE_LABELS } from "@/lib/booking/service";
 import { STEP_ROUTES } from "@/lib/booking/steps";
 import { paymentsApi } from "@/lib/api/payments.api";
@@ -42,7 +43,7 @@ function PaymentStepContent() {
   const createBooking = useCreateBookingMutation();
   const {
     serviceType,
-    packageTier,
+    seatingCapacity,
     cityId,
     city,
     address,
@@ -81,6 +82,7 @@ function PaymentStepContent() {
 
   const orderLines = [
     { label: "Service", value: SERVICE_LABELS[serviceType] },
+    ...(seatingCapacity ? [{ label: "Car Size", value: seaterLabel(seatingCapacity) }] : []),
     { label: "Vehicle", value: vehicleSummary },
     { label: "Location", value: city || "—" },
     { label: "Schedule", value: scheduleSummary },
@@ -88,7 +90,10 @@ function PaymentStepContent() {
   ];
 
   const handlePay = async () => {
-    if (!brandId || !modelId || !year || !fuelType || !transmission || !cityId || !inspectionDate || !timeSlot) {
+    if (
+      !brandId || !modelId || !year || !fuelType || !transmission || !cityId || !inspectionDate || !timeSlot ||
+      (isPricedBySeats(serviceType) && !seatingCapacity)
+    ) {
       toast.error("Some booking details are missing — please go back and complete every step.");
       return;
     }
@@ -110,7 +115,7 @@ function PaymentStepContent() {
       const booking = await createBooking.mutateAsync({
         vehicleId: vehicle._id,
         serviceType,
-        packageTier: serviceType === "used_car" ? packageTier : undefined,
+        seatingCapacity: seatingCapacity ?? undefined,
         cityId,
         date: inspectionDate,
         timeSlot,

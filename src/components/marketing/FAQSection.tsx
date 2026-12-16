@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: "How long does an inspection take?",
-    a: "A standard inspection takes about 75 minutes on average. Comprehensive inspections may take up to 2 hours depending on the vehicle.",
+    a: "An inspection takes about 75 minutes on average, and up to 2 hours for larger 7 seater cars.",
   },
   {
     q: "What if I'm not present during the inspection?",

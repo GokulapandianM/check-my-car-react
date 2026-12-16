@@ -8,7 +8,8 @@ export interface AddOn {
 }
 
 export type ServiceType = "used_car" | "pdi" | "obd" | "fleet";
-export type PackageTier = "standard" | "comprehensive";
+// Car size — used car and PDI are priced by it (see lib/booking/pricing).
+export type SeatingCapacity = 5 | 7;
 export type UserType = "buyer" | "seller" | null;
 export type PaymentStatus = "pending" | "processing" | "success" | "failed";
 
@@ -33,10 +34,10 @@ interface BookingData {
   transmission: string;
   registrationNumber: string;
   kmDriven: number | null;
+  seatingCapacity: SeatingCapacity | null;
 
   // Step 3: Pricing
-  serviceType: ServiceType;
-  packageTier: PackageTier; // only meaningful for serviceType "used_car"
+  serviceType: ServiceType; // chosen in step 1 (pre-selected from ?service=)
   basePrice: number;
   gstAmount: number;
   addOns: AddOn[];
@@ -93,15 +94,15 @@ const initialData: BookingData = {
   transmission: "",
   registrationNumber: "",
   kmDriven: 50000,
+  seatingCapacity: null,
 
   serviceType: "used_car",
-  packageTier: "comprehensive",
-  basePrice: 2500,
+  basePrice: 0,
   gstAmount: 0,
   addOns: [],
   couponCode: "",
   discount: 0,
-  totalPrice: 2500,
+  totalPrice: 0,
 
   fullName: "",
   phone: "",

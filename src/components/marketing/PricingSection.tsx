@@ -13,32 +13,41 @@ interface Plan {
   recommended: boolean;
   features: string[];
   cta: string;
+  href: string;
 }
 
 const PLANS: Plan[] = [
   {
-    name: "Standard",
-    tagline: "Essential checks for a quick buy",
-    price: "₹1,500",
-    per: "/ inspection",
-    recommended: false,
-    features: ["200-point checklist", "Photographic evidence", "Instant PDF report"],
-    cta: "Choose Standard",
-  },
-  {
-    name: "Comprehensive",
-    tagline: "Our most complete inspection",
-    price: "₹2,500",
-    per: "/ inspection",
+    name: "Used Car Inspection",
+    tagline: "Before you buy any pre-owned car",
+    price: "₹2,000",
+    per: "/ 5 seater",
     recommended: true,
     features: [
-      "Full 200-point checklist",
-      "Detailed negotiation report",
-      "Accident history",
-      "Flood history",
-      "Priority scheduling",
+      "5 seater car — ₹2,000",
+      "7 seater car — ₹2,500",
+      "200-point checklist",
+      "Photographic evidence",
+      "Instant PDF report",
     ],
-    cta: "Choose Comprehensive",
+    cta: "Book Used Car Inspection",
+    href: "/book?service=used_car",
+  },
+  {
+    name: "New Car PDI",
+    tagline: "Before you take delivery of a new car",
+    price: "₹2,500",
+    per: "/ 5 seater",
+    recommended: false,
+    features: [
+      "5 seater car — ₹2,500",
+      "7 seater car — ₹3,000",
+      "Pre-delivery checklist",
+      "Photographic evidence",
+      "Instant PDF report",
+    ],
+    cta: "Book New Car PDI",
+    href: "/book?service=pdi",
   },
 ];
 
@@ -115,7 +124,7 @@ export function PricingSection() {
                   size="lg"
                   className="h-auto rounded-[11px] py-3.5 text-[15px] transition-all hover:-translate-y-px"
                 >
-                  <Link href="/book">{plan.cta}</Link>
+                  <Link href={plan.href}>{plan.cta}</Link>
                 </Button>
               </div>
             </Reveal>

@@ -26,7 +26,7 @@ import { ComparisonSection } from "./_components/ComparisonSection";
 
 const TITLE = "Used Car Inspection Service India | 200-Point Check | Check My Car";
 const DESCRIPTION =
-  "Professional pre-purchase used car inspection service in India. 200-point checklist, certified inspectors, instant PDF report. Book from ₹1,500.";
+  "Professional pre-purchase used car inspection service in India. 200-point checklist, certified inspectors, instant PDF report. Book from ₹2,000.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -64,8 +64,8 @@ const jsonLd = {
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "INR",
-    lowPrice: "799",
-    highPrice: "1299",
+    lowPrice: "2000",
+    highPrice: "2500",
   },
 };
 
@@ -98,26 +98,18 @@ const FAQS = [
 
 const PRICING_PLANS = [
   {
-    name: "Standard",
-    tagline: "Essential checks for a quick buy",
-    price: "₹1,500",
-    features: ["200-point check", "Exterior + engine bay", "Basic report PDF"],
+    name: "5 Seater Car",
+    tagline: "Hatchbacks, sedans and compact SUVs",
+    price: "₹2,000",
+    features: ["200-point check", "Photographic evidence for every issue", "Section-wise health scores", "Instant PDF report"],
     ctaText: "Book Now",
     ctaHref: "/book?service=used_car",
   },
   {
-    name: "Comprehensive",
-    tagline: "The complete truth about the car",
+    name: "7 Seater Car",
+    tagline: "MUVs and full-size SUVs",
     price: "₹2,500",
-    recommended: true,
-    features: [
-      "Full 200-point check",
-      "Photos + video walkthrough",
-      "Premium PDF report",
-      "Accident history",
-      "Flood history",
-      "WhatsApp delivery",
-    ],
+    features: ["200-point check", "Photographic evidence for every issue", "Section-wise health scores", "Instant PDF report"],
     ctaText: "Book Now",
     ctaHref: "/book?service=used_car",
   },
@@ -234,7 +226,7 @@ export default function UsedCarInspectionPage() {
           </>
         }
         subtitle="Our certified inspectors do a 200-point physical check on the car you're planning to buy — so you never get cheated."
-        primaryCta={{ label: "Book Inspection ₹1,500 →", href: "/book?service=used_car" }}
+        primaryCta={{ label: "Book Inspection from ₹2,000 →", href: "/book?service=used_car" }}
         secondaryCta={{ label: "View Sample Report", href: "/report/sample" }}
         mockup={<LiveChecklistMockup />}
       />
@@ -275,13 +267,13 @@ export default function UsedCarInspectionPage() {
 
       <RedCTABanner
         heading="Don't Buy Blind. Book Your Used Car Inspection Today."
-        subtext="Starting at just ₹1,500. Report in your hands within 2 hours."
+        subtext="Starting at just ₹2,000. Report in your hands within 2 hours."
         ctaText="Book Used Car Inspection →"
         ctaHref="/book?service=used_car"
       />
 
       <MobileStickyCTA
-        ctaText="Book Inspection ₹1,500 →"
+        ctaText="Book Inspection from ₹2,000 →"
         ctaHref="/book?service=used_car"
       />
     </div>

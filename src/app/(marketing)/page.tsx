@@ -34,7 +34,7 @@ const jsonLd = {
   "@type": "LocalBusiness",
   name: "Check My Car",
   description: DESCRIPTION,
-  priceRange: "₹1,500–₹2,500",
+  priceRange: "₹2,000–₹3,000",
   areaServed: "Chennai, India",
 };
 
