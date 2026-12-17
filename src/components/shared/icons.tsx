@@ -142,27 +142,3 @@ export function InstagramIcon(props: IconProps) {
     </svg>
   );
 }
-
-export function TwitterIcon(props: IconProps) {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M18.9 2H22l-7.3 8.3L23 22h-6.8l-5-6.5L5.3 22H2.2l7.8-8.9L1.5 2h6.9l4.5 6zM17.8 20h1.7L7 3.9H5.2z" />
-    </svg>
-  );
-}
-
-export function LinkedInIcon(props: IconProps) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4zM8 8h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V24H8z" />
-    </svg>
-  );
-}
-
-export function YoutubeIcon(props: IconProps) {
-  return (
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.7-1.7C19.3 5.2 12 5.2 12 5.2s-7.3 0-8.9.4A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.7 1.7c1.6.4 8.9.4 8.9.4s7.3 0 8.9-.4a2.5 2.5 0 0 0 1.7-1.7C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3z" />
-    </svg>
-  );
-}

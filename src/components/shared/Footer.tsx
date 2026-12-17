@@ -1,10 +1,6 @@
 import Link from "next/link";
-import {
-  InstagramIcon,
-  LinkedInIcon,
-  TwitterIcon,
-  YoutubeIcon,
-} from "@/components/shared/icons";
+import { InstagramIcon } from "@/components/shared/icons";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/seo/site";
 
 const FOOTER_COLUMNS = [
   {
@@ -28,11 +24,9 @@ const FOOTER_COLUMNS = [
   },
 ];
 
+// Only accounts that actually exist — add more here when they're created.
 const SOCIALS = [
-  { name: "Instagram", Icon: InstagramIcon },
-  { name: "Twitter", Icon: TwitterIcon },
-  { name: "LinkedIn", Icon: LinkedInIcon },
-  { name: "YouTube", Icon: YoutubeIcon },
+  { name: `Instagram @${INSTAGRAM_HANDLE}`, href: INSTAGRAM_URL, Icon: InstagramIcon },
 ];
 
 export function Footer() {
@@ -90,11 +84,14 @@ export function Footer() {
             </Link>
           </div>
           <div className="flex gap-3">
-            {SOCIALS.map(({ name, Icon }) => (
+            {SOCIALS.map(({ name, href, Icon }) => (
               <a
                 key={name}
-                href="#"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={name}
+                title={name}
                 className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] bg-white/[0.08] text-[#cbd0d9] transition-all hover:bg-primary hover:text-white"
               >
                 <Icon />

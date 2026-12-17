@@ -16,3 +16,9 @@ export const INDEXABLE_PAGES: { path: string; priority: number }[] = [
 
 // Shared by every "coming soon" placeholder page.
 export const NOINDEX = { index: false, follow: true } as const;
+
+// Official social profiles. Only list accounts that really exist — each
+// one is shown in the footer and given to Google as "sameAs".
+export const INSTAGRAM_HANDLE = "checkmy.car";
+export const INSTAGRAM_URL = "https://www.instagram.com/checkmy.car/";
+export const SOCIAL_PROFILES = [INSTAGRAM_URL];

@@ -8,6 +8,7 @@ import { CityCoverageSection } from "@/components/marketing/CityCoverageSection"
 import { PricingSection } from "@/components/marketing/PricingSection";
 import { FAQSection } from "@/components/marketing/FAQSection";
 import { CTABannerSection } from "@/components/marketing/CTABannerSection";
+import { SOCIAL_PROFILES } from "@/lib/seo/site";
 
 const TITLE = "Car Inspection in Chennai — Used Car & New Car PDI | Check My Car";
 const DESCRIPTION =
@@ -47,6 +48,8 @@ const jsonLd = {
     addressCountry: "IN",
   },
   areaServed: { "@type": "City", name: "Chennai" },
+  // Links this site to the brand's social profiles for Google.
+  sameAs: SOCIAL_PROFILES,
 };
 
 export default function HomePage() {

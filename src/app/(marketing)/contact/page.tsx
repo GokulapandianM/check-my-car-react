@@ -3,6 +3,8 @@ import { Phone, MapPin, Clock } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { Reveal } from "@/components/shared/Reveal";
 import { RedCTABanner } from "@/components/services/RedCTABanner";
+import { InstagramIcon } from "@/components/shared/icons";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/seo/site";
 
 const TITLE = "Contact Check My Car — Book a Car Inspection in Chennai";
 const DESCRIPTION =
@@ -37,6 +39,21 @@ const CONTACT_CARDS = [
     content: (
       <a href={PHONE_HREF} className="text-lg font-semibold text-primary hover:underline">
         {PHONE_DISPLAY}
+      </a>
+    ),
+  },
+  {
+    Icon: InstagramIcon,
+    title: "Follow Us",
+    description: "Inspection tips, real findings and updates from our team on Instagram.",
+    content: (
+      <a
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-lg font-semibold text-primary hover:underline"
+      >
+        @{INSTAGRAM_HANDLE}
       </a>
     ),
   },
@@ -83,7 +100,7 @@ export default function ContactPage() {
 
       <section className="py-20">
         <Container>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {CONTACT_CARDS.map((card, index) => (
               <Reveal key={card.title} delay={index * 0.08}>
                 <div className="h-full rounded-2xl border border-border bg-card p-7 text-center">
