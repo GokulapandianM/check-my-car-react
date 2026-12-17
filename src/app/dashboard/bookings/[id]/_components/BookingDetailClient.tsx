@@ -13,6 +13,7 @@ import { useCancelBookingMutation } from "@/lib/hooks/useCancelBookingMutation";
 import { useRescheduleBookingMutation } from "@/lib/hooks/useRescheduleBookingMutation";
 import { useReportByBookingQuery } from "@/lib/hooks/useReportByBookingQuery";
 import { usePayForBooking } from "@/lib/hooks/usePayForBooking";
+import { downloadFile } from "@/lib/utils/downloadFile";
 import { formatINR } from "@/lib/utils/currency";
 import { SERVICE_LABELS } from "@/lib/booking/service";
 import type { BookingStatus } from "@/types/booking.types";
@@ -50,6 +51,19 @@ export function BookingDetailClient({ id }: BookingDetailClientProps) {
   const cancelBooking = useCancelBookingMutation(id);
   const rescheduleBooking = useRescheduleBookingMutation(id);
   const { pay, isProcessing: isPaying } = usePayForBooking(id);
+  const [isDownloadingReceipt, setIsDownloadingReceipt] = useState(false);
+
+  async function downloadReceipt() {
+    if (!booking) return;
+    setIsDownloadingReceipt(true);
+    try {
+      await downloadFile(`/payments/bookings/${booking._id}/receipt`, `Receipt-${booking.bookingId}.pdf`);
+    } catch {
+      toast.error("Couldn't download your receipt. Please try again.");
+    } finally {
+      setIsDownloadingReceipt(false);
+    }
+  }
   const canHaveReport = booking?.status === "review" || booking?.status === "completed";
   const { data: report, isLoading: isReportLoading } = useReportByBookingQuery(id, canHaveReport);
 
@@ -189,9 +203,17 @@ export function BookingDetailClient({ id }: BookingDetailClientProps) {
       <div className="mb-6 rounded-2xl border border-border bg-white p-5 shadow-sm">
         <div className="mb-3.5 flex items-center justify-between">
           <h3 className="text-[15px] font-semibold text-foreground">Payment Details</h3>
-          <Button variant="outline" size="sm" onClick={() => toast.success("Coming soon")} className="rounded-[8px]">
-            <Download className="h-3.5 w-3.5" /> Download Invoice
-          </Button>
+          {(booking.paymentStatus === "paid" || booking.paymentStatus === "refunded") && (
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={isDownloadingReceipt}
+              onClick={() => void downloadReceipt()}
+              className="rounded-[8px]"
+            >
+              <Download className="h-3.5 w-3.5" /> {isDownloadingReceipt ? "Preparing…" : "Download Receipt"}
+            </Button>
+          )}
         </div>
         <dl className="grid grid-cols-1 gap-2.5 text-[13.5px] sm:grid-cols-2">
           <Row label="Base Price" value={formatINR(booking.basePrice)} />
