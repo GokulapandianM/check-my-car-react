@@ -10,8 +10,8 @@ export const SEATING_OPTIONS: readonly SeatingCapacity[] = [5, 7];
 
 // Used car and PDI are priced by car size.
 export const SEATER_PRICES: Partial<Record<ServiceType, Record<SeatingCapacity, number>>> = {
-  used_car: { 5: 2000, 7: 2500 },
-  pdi: { 5: 2500, 7: 3000 },
+  used_car: { 5: 1999, 7: 2499 },
+  pdi: { 5: 2499, 7: 2999 },
 };
 
 // Flat-priced services. Fleet has no fixed price (custom quote only).
@@ -33,7 +33,7 @@ export function priceFor(
   return SERVICE_BASE_PRICES[serviceType];
 }
 
-/** "From ₹2,000" style starting price for a service, for marketing copy. */
+/** "From ₹1,999" style starting price for a service, for marketing copy. */
 export function startingPrice(serviceType: ServiceType): number | undefined {
   const bySeats = SEATER_PRICES[serviceType];
   return bySeats ? Math.min(...Object.values(bySeats)) : SERVICE_BASE_PRICES[serviceType];

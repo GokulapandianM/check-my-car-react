@@ -30,9 +30,9 @@ import { CarInspectionIllustration } from "./_components/CarInspectionIllustrati
 import { PDIReportMockup } from "./_components/PDIReportMockup";
 import { PDIComparisonSection } from "./_components/PDIComparisonSection";
 
-const TITLE = "New Car PDI in Chennai — Pre-Delivery Inspection from ₹2,500 | Check My Car";
+const TITLE = "New Car PDI in Chennai — Pre-Delivery Inspection from ₹2,499 | Check My Car";
 const DESCRIPTION =
-  "Independent new car pre-delivery inspection (PDI) at the showroom in Chennai. Catch defects before you take delivery. 5 seater ₹2,500, 7 seater ₹3,000, report within the hour.";
+  "Independent new car pre-delivery inspection (PDI) at the showroom in Chennai. Catch defects before you take delivery. 5 seater ₹2,499, 7 seater ₹2,999, report within the hour.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -67,8 +67,8 @@ const jsonLd = {
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "INR",
-    lowPrice: "2500",
-    highPrice: "3000",
+    lowPrice: "2499",
+    highPrice: "2999",
   },
 };
 
@@ -127,7 +127,7 @@ const PRICING_PLANS = [
   {
     name: "5 Seater Car",
     tagline: "Hatchbacks, sedans and compact SUVs",
-    price: "₹2,500",
+    price: "₹2,499",
     per: "/ inspection",
     features: PDI_FEATURES,
     ctaText: "Book PDI Inspection →",
@@ -136,7 +136,7 @@ const PRICING_PLANS = [
   {
     name: "7 Seater Car",
     tagline: "MUVs and full-size SUVs",
-    price: "₹3,000",
+    price: "₹2,999",
     per: "/ inspection",
     features: PDI_FEATURES,
     ctaText: "Book PDI Inspection →",
@@ -289,7 +289,7 @@ export default function NewCarPDIPage() {
             ⚠️ 1 in 3 new cars has a defect at delivery
           </div>
         }
-        primaryCta={{ label: "Book PDI from ₹2,500 →", href: "/book?service=pdi" }}
+        primaryCta={{ label: "Book PDI from ₹2,499 →", href: "/book?service=pdi" }}
         secondaryCta={{ label: "What is PDI? ↓", href: "#what" }}
         mockup={<CarInspectionIllustration />}
       />
@@ -391,7 +391,7 @@ export default function NewCarPDIPage() {
       />
 
       <MobileStickyCTA
-        ctaText="Book PDI from ₹2,500 →"
+        ctaText="Book PDI from ₹2,499 →"
         ctaHref="/book?service=pdi"
       />
     </div>

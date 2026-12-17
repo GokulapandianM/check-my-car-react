@@ -12,7 +12,7 @@ import { SOCIAL_PROFILES } from "@/lib/seo/site";
 
 const TITLE = "Car Inspection in Chennai — Used Car & New Car PDI | Check My Car";
 const DESCRIPTION =
-  "Book a doorstep car inspection in Chennai: used car inspection from ₹2,000 and new car PDI from ₹2,500. 200-point check, photo evidence and an instant PDF report.";
+  "Book a doorstep car inspection in Chennai: used car inspection from ₹1,999 and new car PDI from ₹2,499. 200-point check, photo evidence and an instant PDF report.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,7 +40,7 @@ const jsonLd = {
   image: "https://www.checkmycar.co.in/opengraph-image",
   description: DESCRIPTION,
   telephone: "+91-97901-63505",
-  priceRange: "₹2,000–₹3,000",
+  priceRange: "₹1,999–₹2,999",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Chennai",

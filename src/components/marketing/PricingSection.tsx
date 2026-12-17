@@ -20,12 +20,12 @@ const PLANS: Plan[] = [
   {
     name: "Used Car Inspection",
     tagline: "Before you buy any pre-owned car",
-    price: "₹2,000",
+    price: "₹1,999",
     per: "/ 5 seater",
     recommended: true,
     features: [
-      "5 seater car — ₹2,000",
-      "7 seater car — ₹2,500",
+      "5 seater car — ₹1,999",
+      "7 seater car — ₹2,499",
       "200-point checklist",
       "Photographic evidence",
       "Instant PDF report",
@@ -36,12 +36,12 @@ const PLANS: Plan[] = [
   {
     name: "New Car PDI",
     tagline: "Before you take delivery of a new car",
-    price: "₹2,500",
+    price: "₹2,499",
     per: "/ 5 seater",
     recommended: false,
     features: [
-      "5 seater car — ₹2,500",
-      "7 seater car — ₹3,000",
+      "5 seater car — ₹2,499",
+      "7 seater car — ₹2,999",
       "Pre-delivery checklist",
       "Photographic evidence",
       "Instant PDF report",

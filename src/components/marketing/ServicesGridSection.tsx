@@ -19,7 +19,7 @@ const SERVICES: Service[] = [
     title: "Used Car Inspection",
     description:
       "Full 200-point inspection before you buy any pre-owned car. Our most requested service.",
-    price: "From ₹2,000",
+    price: "From ₹1,999",
     featured: true,
     Icon: Search,
   },
@@ -28,7 +28,7 @@ const SERVICES: Service[] = [
     title: "New Car PDI",
     description:
       "Pre-delivery inspection to make sure your brand-new car is flawless off the lot.",
-    price: "From ₹2,500",
+    price: "From ₹2,499",
     featured: false,
     Icon: BadgeCheck,
   },

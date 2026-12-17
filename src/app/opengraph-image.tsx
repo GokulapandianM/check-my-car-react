@@ -32,7 +32,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, color: "#E8333A" }}>in Chennai</div>
           <div style={{ fontSize: 32, marginTop: 24, color: "#D1D5DB" }}>
             {/* The built-in image font has no ₹ glyph. */}
-            Used car inspection from Rs. 2,000 · New car PDI from Rs. 2,500
+            Used car inspection from Rs. 1,999 · New car PDI from Rs. 2,499
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#9CA3AF" }}>
